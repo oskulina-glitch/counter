@@ -104,9 +104,9 @@ loginForm.addEventListener("submit", async (e) => {
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
-    loginError.textContent = "Nesprávný e-mail nebo heslo.";
+    loginError.textContent = `Chyba: ${err.code}`;
+    console.error(err);
   }
-});
 
 logoutBtn.addEventListener("click", () => signOut(auth));
 
