@@ -22,12 +22,12 @@ import {
 // 1. SEM VLOŽ KONFIGURACI Z FIREBASE KONZOLE
 // ==========================================
 const firebaseConfig = {
-  apiKey: "SEM_VLOZ_API_KEY",
-  authDomain: "TVUJ-PROJEKT.firebaseapp.com",
-  projectId: "TVUJ-PROJEKT",
-  storageBucket: "TVUJ-PROJEKT.firebasestorage.app",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:xxxxxxxxxxxx"
+  apiKey: "AIzaSyBC3d_i4PuxfWmQqfVj6Bn_ztSmcBPokP0",
+  authDomain: "counter-907e6.firebaseapp.com",
+  projectId: "counter-907e6",
+  storageBucket: "counter-907e6.firebasestorage.app",
+  messagingSenderId: "808192524037",
+  appId: "1:808192524037:web:70ca6b587c07fcc94f416c"
 };
 
 // Volitelné mapování e-mailů na zobrazovaná jména
