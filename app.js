@@ -101,12 +101,13 @@ loginForm.addEventListener("submit", async (e) => {
   const email = document.getElementById("email-input").value.trim();
   const password = document.getElementById("password-input").value;
 
-  try {
+try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
     loginError.textContent = `Chyba: ${err.code}`;
     console.error(err);
   }
+});
 
 logoutBtn.addEventListener("click", () => signOut(auth));
 
