@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konceptometr</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="topbar">
+      <div>
+        <h1>Konceptometr</h1>
+        <p id="today-date" class="subtitle"></p>
+      </div>
+      <div id="user-controls" class="user-controls hidden">
+        <span id="current-user-label"></span>
+        <button id="logout-btn" class="btn btn-ghost">Odhlásit</button>
+      </div>
+    </header>
+
+    <!-- Přihlašovací obrazovka -->
+    <section id="login-section" class="card login-card">
+      <h2>Přihlášení</h2>
+      <form id="login-form">
+        <label>
+          E-mail
+          <input type="email" id="email-input" required autocomplete="username" />
+        </label>
+        <label>
+          Heslo
+          <input type="password" id="password-input" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Vstoupit</button>
+        <p id="login-error" class="error-msg"></p>
+      </form>
+    </section>
+
+    <!-- Hlavní nástěnka -->
+    <main id="dashboard-section" class="hidden">
+      <div class="grid-two">
+        <!-- Moje karta -->
+        <section class="card" id="my-card">
+          <div class="card-header">
+            <h2 id="my-name">Já</h2>
+            <span id="my-status-badge" class="badge badge-paused">Pauza</span>
+          </div>
+
+          <div class="timer-display" id="my-timer">00:00:00</div>
+
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <span>Podíl z 8h pracovní doby</span>
+              <strong id="my-percent">0 %</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="my-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button id="toggle-timer-btn" class="btn btn-primary">▶ Začít psát koncept</button>
+            <button id="reset-timer-btn" class="btn btn-ghost" title="Vynulovat dnešní čas">Reset</button>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>Proceska dnes</h3>
+          <div class="proceska-list">
+            <div class="proceska-row">
+              <span>Referát</span>
+              <div class="counter-controls">
+                <button class="btn-icon" data-type="referat" data-delta="-1">−</button>
+                <span class="counter-val" id="my-referat">0</span>
+                <button class="btn-icon" data-type="referat" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="proceska-row">
+              <span>Usnesení SOP / důvody</span>
+              <div class="counter-controls">
+                <button class="btn-icon" data-type="sopDuvody" data-delta="-1">−</button>
+                <span class="counter-val" id="my-sopDuvody">0</span>
+                <button class="btn-icon" data-type="sopDuvody" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="proceska-row">
+              <span>Odkladný účinek</span>
+              <div class="counter-controls">
+                <button class="btn-icon" data-type="odkladnyUcinek" data-delta="-1">−</button>
+                <span class="counter-val" id="my-odkladnyUcinek">0</span>
+                <button class="btn-icon" data-type="odkladnyUcinek" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Karta kolegy -->
+        <section class="card" id="colleague-card">
+          <div class="card-header">
+            <h2 id="colleague-name">Kolega</h2>
+            <span id="colleague-status-badge" class="badge badge-offline">Čeká se</span>
+          </div>
+
+          <div class="timer-display muted" id="colleague-timer">00:00:00</div>
+
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <span>Podíl z 8h pracovní doby</span>
+              <strong id="colleague-percent">0 %</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill colleague-fill" id="colleague-progress-bar"></div>
+            </div>
+          </div>
+
+          <p id="colleague-hint" class="hint-text">Jakmile se kolega dnes přihlásí, uvidíš jeho čas v reálném čase.</p>
+
+          <hr class="divider" />
+
+          <h3>Proceska dnes</h3>
+          <div class="proceska-list readonly">
+            <div class="proceska-row">
+              <span>Referát</span>
+              <strong id="colleague-referat">0</strong>
+            </div>
+            <div class="proceska-row">
+              <span>Usnesení SOP / důvody</span>
+              <strong id="colleague-sopDuvody">0</strong>
+            </div>
+            <div class="proceska-row">
+              <span>Odkladný účinek</span>
+              <strong id="colleague-odkladnyUcinek">0</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Společný souhrn -->
+      <section class="card team-summary">
+        <div class="summary-item">
+          <span class="summary-label">Dnes dohromady v konceptu</span>
+          <strong id="team-total-time" class="summary-value">00:00:00</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Společné procesky dnes</span>
+          <strong id="team-total-proceska" class="summary-value">0</strong>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
