@@ -319,3 +319,81 @@ function renderTimers() {
     document.title = "Konceptometr";
   }
 }
+
+// ==========================================
+// POMODORO 30 MIN BLOK
+// ==========================================
+const POMODORO_MINUTES = 30;
+let pomodoroEndTime = null;
+let pomodoroInterval = null;
+
+const pomodoroBtn = document.getElementById("pomodoro-btn");
+const pomodoroDisplay = document.getElementById("pomodoro-display");
+
+// Jemný zvukový signál přes Web Audio API
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // tón D5
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 1.2);
+  } catch (e) {
+    // Prohlížeč nepovolil zvuk
+  }
+}
+
+function stopPomodoro() {
+  clearInterval(pomodoroInterval);
+  pomodoroInterval = null;
+  pomodoroEndTime = null;
+  pomodoroBtn.textContent = "🍅 30 min soustředění";
+  pomodoroBtn.classList.remove("active");
+  pomodoroDisplay.classList.add("hidden");
+}
+
+function updatePomodoro() {
+  const remainingSec = Math.ceil((pomodoroEndTime - Date.now()) / 1000);
+
+  if (remainingSec <= 0) {
+    stopPomodoro();
+    playChime();
+    alert("🍅 30 minut soustředění je za tebou! Dej si krátkou pauzu.");
+    return;
+  }
+
+  const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+  const s = String(remainingSec % 60).padStart(2, "0");
+  pomodoroDisplay.textContent = `${m}:${s}`;
+}
+
+pomodoroBtn.addEventListener("click", async () => {
+  // Pokud blok už běží, kliknutím ho zrušíš
+  if (pomodoroEndTime) {
+    stopPomodoro();
+    return;
+  }
+
+  // Pokud neběží hlavní časovač konceptu, rovnou ho spustí
+  if (currentUser && myData && myData.status !== "running") {
+    const ref = doc(db, "dailyLogs", `${getTodayKey()}_${currentUser.uid}`);
+    await updateDoc(ref, {
+      status: "running",
+      startedAt: Date.now()
+    });
+  }
+
+  pomodoroEndTime = Date.now() + POMODORO_MINUTES * 60 * 1000;
+  pomodoroBtn.textContent = "⏹ Zrušit 30 min blok";
+  pomodoroBtn.classList.add("active");
+  pomodoroDisplay.classList.remove("hidden");
+
+  updatePomodoro();
+  pomodoroInterval = setInterval(updatePomodoro, 1000);
+});
