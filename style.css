@@ -313,3 +313,36 @@ h3 {
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
+
+.pomodoro-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-pomodoro {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  flex: 1;
+}
+
+.btn-pomodoro:hover {
+  background: #fee2e2;
+}
+
+.btn-pomodoro.active {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+.pomodoro-display {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #b91c1c;
+  min-width: 64px;
+  text-align: right;
+}
